@@ -1,10 +1,10 @@
 # Midnight Fortunes
 
-**[Play the game](https://midnight-bloom.tripleturaco256.chatgpt.site)** · [Run locally](#run-locally) · [Architecture](#architecture) · [Verification](docs/testing.md) · [Credits](#credits-and-references)
+**[Play the game](https://rajasekhar3007.github.io/midnight-bloom/)** · [Run locally](#run-locally) · [Architecture](#architecture) · [Verification](docs/testing.md) · [Credits](#credits-and-references)
 
 A New Year’s Eve game by [Thippireddy Raja Sekhar Reddy](https://github.com/Rajasekhar3007) for the SRM University-AP Unstop Igniters Club Round 2 festival challenge.
 
-[![Midnight Fortunes title screen. A white fox opens a glowing box under a full moon.](docs/screenshots/fortune-home.jpg)](https://midnight-bloom.tripleturaco256.chatgpt.site)
+[![Midnight Fortunes title screen. A white fox opens a glowing box under a full moon.](docs/screenshots/fortune-home.jpg)](https://rajasekhar3007.github.io/midnight-bloom/)
 
 It is the last night of 2026. A fox guards a cabinet of 100 sealed boxes. Remember something you loved, name something you want to leave behind, then pick a direction for 2027. Can you solve the puzzle in your box before the clock runs out? If you do, you might get to rewrite a moment from last year.
 
@@ -46,7 +46,7 @@ The three shortcut buttons in practice open original wordings of an arithmetic p
 
 ## Lantern trail · A second way to celebrate
 
-[Play Midnight Bloom](https://midnight-bloom.tripleturaco256.chatgpt.site/lanterns.html) · [How the solver works](docs/design.md)
+[Play Midnight Bloom](https://rajasekhar3007.github.io/midnight-bloom/lanterns.html) · [How the solver works](docs/design.md)
 
 It’s 11:48 p.m. A white fox on a snowy rooftop has twelve wishes to deliver before midnight. Trace a single trail through the paper lanterns. Each solved trail launches fireworks in the order you chose, and the clock advances one minute.
 
@@ -119,7 +119,7 @@ On Windows with the Python launcher, use `py -3 -m http.server 8080 --bind 127.0
 
 **Tests** require Node.js 20 or newer. From the repository root, run `node --test tests/*.test.mjs`. No package installation, environment variables or API keys are required.
 
-**Deployment** uses the contents of `dist/` as the static site root. There is no compilation step. Keep the folder layout intact and serve `.mjs` files as JavaScript.
+**Deployment** uses GitHub Pages. The `gh-pages` branch contains the published snapshot of `dist/` at its root. The source and documentation live on `main`. There is no compilation step. Keep the folder layout intact and serve `.mjs` files as JavaScript.
 
 ## Architecture
 
