@@ -3,12 +3,26 @@
 Run the suite from the project root with Node.js 20 or newer.
 
 ```sh
-node --test tests/puzzles.test.mjs
+node --test tests/*.test.mjs
 ```
 
-The 16 tests cover board counts, one solvable route per wish, legal match transitions, the final bell constraint, star scoring and hint recovery from every reachable incomplete trail. They use the same puzzle module as the browser.
+The 16 lantern tests cover board counts, one solvable route per wish, legal match transitions, the final bell constraint, star scoring and hint recovery from every reachable incomplete trail. They use the same puzzle module as the browser.
 
-## Browser checks
+Ten additional tests use the production fortune rules. They check complete question coverage, source links for current affairs, featured answers, unique visual and audio pairings, deck contents, saved deadlines, penalties, terminal states, practice restrictions and single-use endings.
+
+## Midnight Fortunes in Chromium
+
+| Scenario | Observed result |
+| --- | --- |
+| Annual draw | Box 23 accepted three choices. Reloading and resuming preserved the deadline and answer order. |
+| Correct answer | The birthday paradox explanation appeared before the reveal. The Red Wings card opened a month picker and private note. |
+| Persistence | Reloading after sealing offered My story. Opening it restored the same card and ending. |
+| Export | The 960 × 1440 PNG appeared in the preview without the private note. Chromium confirmed a download from the local file link. |
+| Practice | A wrong answer disabled that option and halved the clock. A subsequent correct answer showed the solution. |
+| Responsive layout | Desktop, 390 × 844 portrait and 844 × 390 landscape viewports were checked. |
+| Companion | Lantern trail opened the original game. Fortunes returned to the saved story menu. |
+
+## Lantern trail in Chromium
 
 The following scenarios were exercised in Chromium during development.
 

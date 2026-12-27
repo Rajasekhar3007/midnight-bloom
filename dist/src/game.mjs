@@ -78,6 +78,7 @@ function menu() {
   $('count').textContent = completed()+' / 12';
   $('play').innerHTML = icon('play') + (completed()===12?'Play again':completed()?'Continue':'Play game');
 }
+$('fortuneLink').onclick = () => location.assign('./');
 $('home').onclick = menu;
 $('play').onclick = () => start(completed() % wishes.length);
 $('book').onclick = $('level').onclick = book;
