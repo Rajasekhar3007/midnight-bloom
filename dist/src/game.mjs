@@ -1,3 +1,4 @@
+import { landscape, scenery } from './scenery.mjs';
 import { wishes, colors, marks, ruleAt, canLink, options, hint, rating } from './puzzles.mjs';
 import { icon, lantern, palette, stars } from './art.mjs';
 import { makeSky, reduced } from './sky.mjs';
@@ -61,6 +62,7 @@ document.addEventListener('fullscreenchange', () => {
 function setScene(next) {
   scene = next;
   paint(scene==='show');
+  if (scene==='finale' || scene==='show') scenery(wishes.length);
   drag = null;
   clearTimeout(flashTimer);
   $('world').classList.toggle('playing',scene!=='menu');
@@ -68,6 +70,7 @@ function setScene(next) {
   $('game').hidden = scene!=='puzzle';
   $('announce').hidden = true;
   sky.celebrate(scene==='finale');
+  sky.weather(scene==='puzzle' || scene==='result' ? level : -1);
   $('announce').style.top='';
 }
 function menu() {
@@ -84,6 +87,8 @@ $('credits').onclick = credits;
 function start(index) {
   setScene('puzzle');
   level = index;
+  scenery(level);
+  sky.weather(level);
   wish = wishes[index];
   path = [0];
   guided = -1;
@@ -332,7 +337,7 @@ function credits() {
 function book() {
   const tiles = wishes.map((w,i) => {
     const open = i===0 || best[i-1];
-    return `<button data-level="${i}" class="${open && !best[i]?'next':''}" ${open?'':'disabled'}
+    return `<button style='${open?landscape(i):""}' data-level="${i}" class="${open && !best[i]?'next':''}" ${open?'':'disabled'}
         aria-label="Wish ${i+1}, ${w.name}, ${open?best[i]+' stars':'locked'}">
       ${pad(i+1)}${open?(best[i]?stars(best[i]):'<span>Play</span>'):icon('lock')}</button>`;
   }).join('');

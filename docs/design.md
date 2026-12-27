@@ -6,6 +6,10 @@ Each round starts with one burning lantern. The player chooses an order for all 
 
 The clock starts at 23:48 and advances on completion, so there is room to plan. The early boards have one solution each. Echo rounds create more branches, but restrict which property can match at each step. The final board accepts 132 orders that start at the prescribed lamp and finish at the bell.
 
+## The changing scenery
+
+The first wish opens on the snow-covered town. Three WebP sprite sheets contain the next eleven settings and the festival bay. Each sheet has four scenes, so a single image request supplies the next group of backgrounds. The Wish book and the playing field both use the same scenery index. Smaller screens retain a chosen focal point and blend the landscape into a dark sky. The ambient particles include petals in the plum grove, thicker snowfall at the frozen lake, and wind across the bamboo path.
+
 ## Model and solver
 
 A lantern has an ID, a color and a crest. The board stores screen coordinates separately from the rules. Portrait layouts transpose the two coordinates and recalculate the size from the closest pair of lanterns. Turning a phone does not change the legal moves.

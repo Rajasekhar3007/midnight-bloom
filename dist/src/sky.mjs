@@ -8,7 +8,7 @@ export function makeSky(canvas) {
   let width, height, last = performance.now(), clock = 0, finale = false, launchAt = 0;
   const sparks = [];
   const strokes = [];
-  let brush = null;
+  let brush = null, weather = -1;
   const dust = Array.from({length:105}, () => ({
     x: Math.random(), y: Math.random(), speed:random(3,20), phase:random(0,tau), size:random(.5,2)
   }));
@@ -89,12 +89,15 @@ export function makeSky(canvas) {
     c.clearRect(0,0,width,height);
     c.globalCompositeOperation='lighter';
     if (!reduced.matches) dust.forEach((p,i) => {
-      const x = p.x*width + Math.sin(p.phase + clock*.62)*14;
+      const wind = weather===8 ? -clock*p.speed*2.6 : 0;
+      const x = (p.x*width + Math.sin(p.phase + clock*.62)*14 + wind%width + width)%width;
       const y = (p.y*height + (i%4 ? 1 : -.85)*clock*p.speed % height + height) % height;
       c.globalAlpha = .34 + .22 * Math.sin(clock*1.7 + p.phase);
-      c.fillStyle = i%4 ? '#c4dcff' : '#ffad45';
+      const petals = (weather===11 || weather===9 || weather===1) && i%3===0;
+      c.fillStyle = petals ? '#ff98a9' : i%4 ? '#c4dcff' : '#ffad45';
       c.beginPath();
-      c.arc(x,y,p.size,0,tau);
+      if (petals) c.ellipse(x,y,2*p.size,p.size,clock+p.phase,0,tau);
+      else c.arc(x,y,p.size*(weather===5 ? 1.6 : 1),0,tau);
       c.fill();
     });
     c.lineCap='round';
@@ -138,6 +141,7 @@ export function makeSky(canvas) {
   requestAnimationFrame(frame);
   return {
     burst, ignite,
+    weather(index) { weather=index; },
     trace(stroke) { brush=stroke; },
     celebrate(on) { finale=on; strokes.length=0; }
   };

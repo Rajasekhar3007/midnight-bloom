@@ -20,7 +20,7 @@ The clock waits for you. A completed puzzle earns one star, a finish without hin
 
 | Matching lanterns in A Quiet Snow | Drawing fireworks in Paint the sky |
 | --- | --- |
-| ![Five of nine lanterns linked in wish six](docs/screenshots/lanterns.jpg) | ![Four different colored fireworks above the winter town](docs/screenshots/paint.jpg) |
+| ![Five of nine lanterns linked in wish six](docs/screenshots/lanterns.jpg) | ![Four different colored fireworks above the festival bay](docs/screenshots/paint.jpg) |
 
 ## A New Year told through the rules
 
@@ -32,10 +32,18 @@ The setting is a fictional mountain town. Two real traditions shape the puzzles.
 | 3–6 | 6, 7, 8, 9 | Reserve the bell for last |
 | 7–12 | 9, 10, 11, 12, 13, 14 | Alternate the match type after every move |
 
+Each wish has its own illustrated backdrop. The journey takes you from a lantern street and temple bell to a frozen lake, a bamboo path, a clock tower and a grove of plum blossoms. Unlocked scenes become thumbnails in the Wish book. The finale opens another view over a festival on the bay.
+
+| The Little Bell | Midnight Bloom |
+| --- | --- |
+| ![Temple bell in wish three](docs/screenshots/bell.jpg) | ![Fourteen lanterns in the plum grove](docs/screenshots/bloom.jpg) |
+
 The order of play doubles as the firework choreography. In the last puzzle there are 132 legal solutions. Different routes light up different parts of the sky first.
 
 <details>
 <summary>See the midnight finale</summary>
+
+![Twelve unlocked landscapes in the Wish book](docs/screenshots/book.jpg)
 
 ![All twelve wishes completed with 36 stars](docs/screenshots/finale.jpg)
 
@@ -80,6 +88,7 @@ The game runs entirely in the browser. HTML buttons and SVG artwork form the int
 | [dist/index.html](dist/index.html) · [dist/style.css](dist/style.css) | Game screens, responsive layout, native dialogs, focus and motion settings |
 | [dist/src/game.mjs](dist/src/game.mjs) | Screen transitions, player input, trails, scoring, persistence and the midnight sequence |
 | [dist/src/puzzles.mjs](dist/src/puzzles.mjs) | Twelve boards, move validation, backtracking solver and hints |
+| [dist/src/scenery.mjs](dist/src/scenery.mjs) | Landscape selection, portrait focus, and gallery thumbnails |
 | [dist/src/art.mjs](dist/src/art.mjs) | SVG lanterns, crests, icons and star awards |
 | [dist/src/sky.mjs](dist/src/sky.mjs) · [dist/src/painting.mjs](dist/src/painting.mjs) | Particle simulation, freehand sampling and firework rendering |
 | [dist/src/audio.mjs](dist/src/audio.mjs) | Music playback, mute control and synthesized sound effects |
@@ -91,7 +100,7 @@ Best star ratings and mute preference are stored under `midnight-bloom.v1` in th
 ## Credits and references
 
 - **Creator** — Thippireddy Raja Sekhar Reddy. Solo project with AI assistance for implementation, puzzle iteration, tests, and documentation using OpenAI ChatGPT and Codex.
-- **Artwork and sound** — The two illustrated scenes were generated for this game using OpenAI Image Generation. The instrumental track was generated with OpenAI Sound. ImageMagick and FFmpeg prepared the WebP and MP3 assets. Lanterns, UI icons and fireworks are drawn in code. The screenshots above were captured in Chromium.
+- **Artwork and sound** — The title artwork, twelve settings and festival waterfront were generated for this game using OpenAI Image Generation. The instrumental track was generated with OpenAI Sound. ImageMagick and FFmpeg prepared the WebP and MP3 assets. Lanterns, UI icons and fireworks are drawn in code. The screenshots above were captured in Chromium.
 - **Type** — [Cormorant Garamond](https://github.com/CatharsisFonts/Cormorant) and [DM Sans](https://github.com/googlefonts/dm-fonts), distributed under their respective [Cormorant](dist/assets/fonts/cormorant-garamond-OFL.txt) and [DM Sans](dist/assets/fonts/dm-sans-OFL.txt) SIL Open Font Licenses.
 - **Festival research** — [Japan National Tourism Organization on New Year’s Eve bells](https://www.japan.travel/en/my/solo-japan/fancy-an-imaginary-tour-on-this-new-years-eve-experience-the-jap/), [Spain’s official tourism portal on the twelve chimes](https://www.spain.info/en/calendar/new-years-eve/) and [City of Sydney’s New Year fireworks](https://www.sydneynewyearseve.com/fireworks). These informed the concept. No pictures or recordings were copied from these sites.
 
